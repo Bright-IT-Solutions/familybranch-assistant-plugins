@@ -28,7 +28,8 @@ OPENAI_AUTH = {
   "type" => "oauth",
   "authorizationUrl" => "https://familybranch.live/oauth/authorize",
   "tokenUrl" => "https://familybranch.live/oauth/token",
-  "client" => {"mode" => "cimd"}
+  "client" => {"mode" => "cimd"},
+  "defaultScopes" => %w[trees:read trees:write]
 }.freeze
 OPENAI_CATEGORIES = ["Productivity", "Creativity", "Developer Tools", "Business & Operations", "Data & Analytics",
   "Communication", "Education & Research", "Security", "Finance", "Healthcare", "Travel", "Entertainment", "Other"].freeze
@@ -290,7 +291,7 @@ def check_openai
     server = servers.values.first
     error("openai/mcp.json", "type streamable-http and url #{MCP_URL}") unless server["type"] == "streamable-http" && server["url"] == MCP_URL
     error("openai/mcp.json", "no headers: the portal refuses them") if server.key?("headers")
-    error("openai/mcp.json", "auth: OAuth with FamilyBranch's authorization and token URLs, client by CIMD") unless server.dig("extensions", "com.openai", "auth") == OPENAI_AUTH
+    error("openai/mcp.json", "auth: OAuth with FamilyBranch's endpoint URLs, CIMD, and read and write scopes") unless server.dig("extensions", "com.openai", "auth") == OPENAI_AUTH
   end
 end
 

@@ -12,7 +12,8 @@
             "tokenUrl": "https://familybranch.live/oauth/token",
             "client": {
               "mode": "cimd"
-            }
+            },
+            "defaultScopes": ["trees:read", "trees:write"]
           }
         }
       }
