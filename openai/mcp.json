@@ -8,6 +8,8 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://familybranch.live/oauth/authorize",
+            "tokenUrl": "https://familybranch.live/oauth/token",
             "client": {
               "mode": "cimd"
             }
