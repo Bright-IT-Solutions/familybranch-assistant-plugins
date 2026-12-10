@@ -86,7 +86,7 @@ The scripts need Ruby 3 or later.
 For a public submission, OpenAI requires `authorizationUrl` and `tokenUrl`
 in that block even though FamilyBranch also publishes them in its discovery
 metadata. The `client` block contains only `"mode": "cimd"`.
-`defaultScopes` requests both `trees:read` and `trees:write` at consent so
+`baseScopes` requests both `trees:read` and `trees:write` at consent so
 reviewers can run the cases that change the demo tree.
 
 ## Data

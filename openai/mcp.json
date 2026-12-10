@@ -13,7 +13,7 @@
             "client": {
               "mode": "cimd"
             },
-            "defaultScopes": ["trees:read", "trees:write"]
+            "baseScopes": ["trees:read", "trees:write"]
           }
         }
       }

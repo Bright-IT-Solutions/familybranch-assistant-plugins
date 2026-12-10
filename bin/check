@@ -29,7 +29,7 @@ OPENAI_AUTH = {
   "authorizationUrl" => "https://familybranch.live/oauth/authorize",
   "tokenUrl" => "https://familybranch.live/oauth/token",
   "client" => {"mode" => "cimd"},
-  "defaultScopes" => %w[trees:read trees:write]
+  "baseScopes" => %w[trees:read trees:write]
 }.freeze
 OPENAI_CATEGORIES = ["Productivity", "Creativity", "Developer Tools", "Business & Operations", "Data & Analytics",
   "Communication", "Education & Research", "Security", "Finance", "Healthcare", "Travel", "Entertainment", "Other"].freeze
