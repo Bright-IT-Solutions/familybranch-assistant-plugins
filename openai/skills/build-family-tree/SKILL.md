@@ -1,6 +1,6 @@
 ---
 name: build-family-tree
-description: Build or correct a family tree in FamilyBranch. Use when the user names relatives to add, says how people are related, or asks to change, connect or remove someone in their tree.
+description: Build or correct a family tree in FamilyBranch. Use when the user asks how to start their family tree, names relatives to add, says how people are related, or asks to change, connect or remove someone in their tree.
 ---
 
 # Build a family tree
@@ -14,6 +14,12 @@ The user's own instructions come first; what follows is the default way to work.
    - `role` viewer: the user can read the tree and change nothing.
    - `locked` true: the tree is read-only. Deleting people still works.
 2. Find the **anchor**, the person a new relative attaches to. For "me" or "my mother", start from `you_person_id` in `get_family_tree`; when it is null, ask who the user is in the tree. For a name, call `search_people` and tell matches apart by `lifespan` and parents. When two people still fit, ask which one.
+
+## Starting with one card
+
+When asked to start or guide someone, check `get_family_tree`. If their own card is the only one, ask for one relative at a time. For example, “Who would you like to add first? A parent, partner or child is a good place to start. A first name is enough.” Use the relationship and name they already gave you and ask only for missing information. Never create an example person.
+
+Follow the checks below. Connect the relative to the user's card. Only after a successful save, tell them who was added and how they are connected, then offer to add someone else. If several relatives were already requested, continue with those.
 
 ## Add relatives
 
