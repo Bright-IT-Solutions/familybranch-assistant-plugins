@@ -24,6 +24,13 @@ CLAUDE_KEYS = %w[name displayName version description author homepage privacyPol
   icon].freeze
 CLAUDE_ICON = "assets/icon.png"
 CLAUDE_SERVER = {"type" => "http", "url" => MCP_URL}.freeze
+OPENAI_AUTH = {
+  "type" => "oauth",
+  "authorizationUrl" => "https://familybranch.live/oauth/authorize",
+  "tokenUrl" => "https://familybranch.live/oauth/token",
+  "client" => {"mode" => "cimd"},
+  "baseScopes" => %w[trees:read trees:write]
+}.freeze
 OPENAI_CATEGORIES = ["Productivity", "Creativity", "Developer Tools", "Business & Operations", "Data & Analytics",
   "Communication", "Education & Research", "Security", "Finance", "Healthcare", "Travel", "Entertainment", "Other"].freeze
 
@@ -284,7 +291,7 @@ def check_openai
     server = servers.values.first
     error("openai/mcp.json", "type streamable-http and url #{MCP_URL}") unless server["type"] == "streamable-http" && server["url"] == MCP_URL
     error("openai/mcp.json", "no headers: the portal refuses them") if server.key?("headers")
-    error("openai/mcp.json", "auth: OAuth, client by CIMD") unless server.dig("extensions", "com.openai", "auth") == {"type" => "oauth", "client" => {"mode" => "cimd"}}
+    error("openai/mcp.json", "auth: OAuth with FamilyBranch's endpoint URLs, CIMD, and read and write scopes") unless server.dig("extensions", "com.openai", "auth") == OPENAI_AUTH
   end
 end
 

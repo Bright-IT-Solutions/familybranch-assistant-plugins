@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "familybranch",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build your family tree in FamilyBranch from a conversation: add relatives with the dates you know, keep records and sources on their profiles, and make printable posters of the tree.",
   "author": {
     "name": "Bright IT Solutions",
@@ -17,7 +17,7 @@
       "interface": {
         "displayName": "FamilyBranch",
         "shortDescription": "Family trees, built together",
-        "longDescription": "FamilyBranch keeps a family's tree in one shared place that relatives build together. This plugin lets ChatGPT work on the trees your FamilyBranch account belongs to:\n\n- Add relatives and how they are related, with the dates you know: a year alone, or roughly (c. 1941).\n- Correct names, dates, places and parents, record couples, and add to a relative's notes with the source.\n- Keep records on a relative's profile: links to archive pages and memorials, and up to three documents, such as a birth record, a census page or a letter, for people who have died.\n- Set a relative's portrait from a photo you share.\n- See upcoming birthdays.\n- Make a printable PDF or JPEG poster of the tree in one of four styles, drawn around anyone in it, and get its download link.\n\nIt is for anyone keeping a family tree on FamilyBranch, from the family historian to the relative who remembers names nobody wrote down.\n\nLimitations: it needs a FamilyBranch account and works only on the trees you belong to, within your role there; a viewer reads and changes nothing. A family's admin can turn AI assistants off for the family. Documents can be added through ChatGPT only for people who have died; a living relative's papers are uploaded on FamilyBranch itself. FamilyBranch downloads a file only when you ask it to keep that file, one at a time; a web page is kept as a link, never scraped. The free plan holds 25 people and puts a small FamilyBranch mark on posters.",
+        "longDescription": "FamilyBranch keeps a family's tree in one shared place that relatives build together. This plugin lets ChatGPT work on the trees your FamilyBranch account belongs to:\n\n- Add relatives and how they are related, with the dates you know: a year alone, or roughly (c. 1941).\n- Correct names, dates, places and parents, record couples, and add to a relative's notes with the source.\n- Keep records on a relative's profile: links to archive pages and memorials, and up to three documents, such as a birth record, a census page or a letter, for people who have died.\n- Set a relative's portrait from a photo you share.\n- See upcoming birthdays.\n- Make a printable PDF or JPEG poster of the tree in one of four styles, drawn around anyone in it, and get its download link.\n\nIt is for anyone keeping a family tree on FamilyBranch, from the family historian to the relative who remembers names nobody wrote down.\n\nLimitations: it needs a FamilyBranch account and works only on the trees you belong to, within your role there; a viewer reads and changes nothing. A family's admin can turn AI assistants off for the family. Documents can be added through ChatGPT only for people who have died; a living relative's papers are uploaded on FamilyBranch itself. FamilyBranch downloads a file only when you ask it to keep that file, one at a time; a web page is kept as a link, never scraped. Some posters include a small FamilyBranch mark.",
         "developerName": "Bright IT Solutions",
         "category": "Productivity",
         "capabilities": ["Read family trees", "Add and edit relatives", "Keep records and photos", "Make tree posters"],
@@ -26,7 +26,7 @@
         "privacyPolicyURL": "https://familybranch.live/privacy",
         "termsOfServiceURL": "https://familybranch.live/terms",
         "defaultPrompt": [
-          "Show me my family tree and who is in it.",
+          "Help me start my FamilyBranch tree. Ask me about one relative at a time.",
           "Add my grandmother, born around 1941, as my mother's mother.",
           "Make a PDF poster of my family tree."
         ],
@@ -88,7 +88,7 @@
         "commerce_description": "The plugin sells nothing and takes no payments."
       },
       "publication": {
-        "release_notes": "First release. Read family trees and upcoming birthdays; add, correct and delete relatives and couples; add to a relative's notes; keep links, documents and portraits on profiles; make poster exports. Three skills: build-family-tree, keep-family-records and make-a-poster."
+        "release_notes": "Guided first steps for people starting with their own card. Add one relative at a time with a first name and relationship."
       }
     }
   }

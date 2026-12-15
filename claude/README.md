@@ -14,6 +14,7 @@ tab (in Claude Code, `/mcp`) and sign in with your FamilyBranch account. You
 see which families Claude will reach and choose to allow it. Then ask, for
 example:
 
+- "Help me start my FamilyBranch tree. Ask me about one relative at a time."
 - "Add my grandmother Nina, born around 1941 in Lviv, as my mother's mother."
 - "Keep this birth record on my great-grandfather Petro's profile."
 - "Make a PDF poster of my family tree in the Heritage style."

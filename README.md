@@ -82,11 +82,12 @@ The scripts need Ruby 3 or later.
   https addresses; release notes; one server, `streamable-http`, OAuth by
   CIMD, with no headers.
 
-`openai/mcp.json` puts the server's OAuth setting under
-`extensions.com.openai`, as OpenAI's packaging guide does, although the
-Agent Plugins MCP schema allows no extension on a server. The portal is the
-judge; if it refuses the block, remove it, since the server's OAuth metadata
-says the same.
+`openai/mcp.json` declares OAuth under `extensions.com.openai.auth`.
+For a public submission, OpenAI requires `authorizationUrl` and `tokenUrl`
+in that block even though FamilyBranch also publishes them in its discovery
+metadata. The `client` block contains only `"mode": "cimd"`.
+`baseScopes` requests both `trees:read` and `trees:write` at consent so
+reviewers can run the cases that change the demo tree.
 
 ## Data
 
